@@ -27,8 +27,8 @@ public class Days
     public void Draw(Game game, SpriteBatch spriteBatch)
     {
         Vector2 PositionLetter = new Vector2(tearoff.Width + Position.X, tearoff.Height + Position.Y);
-        spriteBatch.Draw(tearoff, Position,new Rectangle(0,0,tearoff.Width, tearoff.Height),color, 0f,new Vector2(),scale: Scale*4, SpriteEffects.None, 0.1f);
-        spriteBatch.Draw(daily,PositionLetter, Today, Color.White, 0f,new Vector2(),scale: Scale*4, SpriteEffects.None, 0.1f);
+        spriteBatch.Draw(tearoff, Position,new Rectangle(0,0,tearoff.Width, tearoff.Height),color, 0f,new Vector2(),scale: Scale*2, SpriteEffects.None, 0.1f);
+        spriteBatch.Draw(daily,PositionLetter, Today, Color.White, 0f,new Vector2(),scale: Scale*2.5f, SpriteEffects.None, 0.1f);
     }
 
 }

@@ -8,6 +8,7 @@ using Microsoft.Xna.Framework.Input;
 namespace SalesManGame;
 public class LevelSelectScreen: GameScreen
 {
+    Texture2D map;
     public InputState inputState;
     Game game;
     ScreenManager screenManager;
@@ -34,11 +35,21 @@ public class LevelSelectScreen: GameScreen
     {
         day = new List<Days>
         {
-            new Days(100){Restriction = false, Position = new Vector2(150, 20)},
-            new Days(200){Today = new Rectangle(8,0,8,8), Position = new Vector2(350, 20)},
-            new Days(300){Today = new Rectangle(16,0,8,8), Position = new Vector2(550, 20)},
-            new Days(400){Today = new Rectangle(24,0,8,8), Position = new Vector2(750, 20)},
-            new Days(500){Today = new Rectangle(0,8,8,8), Position = new Vector2(950, 20)}
+            new Days(100){Restriction = false, Position = new Vector2(40, 150)},
+            new Days(200){Today = new Rectangle(8,0,8,8), Position = new Vector2(140, 150)},
+            new Days(300){Today = new Rectangle(16,0,8,8), Position = new Vector2(240, 150)},
+            new Days(400){Today = new Rectangle(24,0,8,8), Position = new Vector2(340, 150)},
+            new Days(500){Today = new Rectangle(0,8,8,8), Position = new Vector2(440, 150)},
+            new Days(600){Today = new Rectangle(8,8,8,8), Position = new Vector2(1040, 150)},
+            new Days(700){Today = new Rectangle(16,8,8,8), Position = new Vector2(1140, 150)},
+            new Days(800){Today = new Rectangle(24,8,8,8), Position = new Vector2(1240, 150)},
+            new Days(900){Today = new Rectangle(0,16,8,8), Position = new Vector2(1340, 150)},
+            new Days(1000){Today = new Rectangle(8,16,8,8), Position = new Vector2(1440, 150)},
+            new Days(1100){Today = new Rectangle(16,16,8,8), Position = new Vector2(340, 550)},
+            new Days(1200){Today = new Rectangle(25,16,8,8), Position = new Vector2(440, 550)},
+            new Days(1300){Today = new Rectangle(0,24,8,8), Position = new Vector2(540, 550)},
+            new Days(1400){Today = new Rectangle(8,24,8,8), Position = new Vector2(640, 550)},
+            new Days(1500){Today = new Rectangle(16,24,8,8), Position = new Vector2(740, 550)},
         };
         this.LoadContent();
     }
@@ -98,6 +109,7 @@ public class LevelSelectScreen: GameScreen
     }
     protected void LoadContent()
     {
+        map = content.Load<Texture2D>("GameMap");
         foreach(Days daily in day)
         {
             daily.LoadContent(content);
@@ -107,6 +119,7 @@ public class LevelSelectScreen: GameScreen
     {
         if(IsActive == false) return;
         spriteBatch.Begin();
+        spriteBatch.Draw(map, position:new Vector2(0,50),new Rectangle(0,0, 160, 64), Color.White, 0f, new Vector2(), scale: 10, SpriteEffects.None, 0.1f);
         for(int i =0; i< day.Count; i++)
         {
             day[i].Draw(game,spriteBatch);

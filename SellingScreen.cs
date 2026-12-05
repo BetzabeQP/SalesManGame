@@ -30,6 +30,7 @@ public class SellingScreen: GameScreen
     private bool keyDown =  false;
     Rectangle start = new Rectangle(50, 50,100,20);
     Texture2D texture;
+    Texture2D Doubt;
     private int _cardCurrent = 0;
     List<Card> hand  = new List<Card>(); 
     List<Card> graveyard = new List<Card>(); 
@@ -111,6 +112,7 @@ public class SellingScreen: GameScreen
         {
             card.LoadContent(content);
         }
+        Doubt =  content.Load<Texture2D>("Doubt");
         fontShow = content.Load<SpriteFont>("Roboto-BlackItalic");
         cardSwitching = content.Load<SoundEffect>("HeavySwing");
         backgroundSong = content.Load<Song>("John Bartmann - Gameshow Brazz");
@@ -265,6 +267,7 @@ public class SellingScreen: GameScreen
         //if(spriteBatch ==null) return;
         spriteBatch.Begin();
         //spriteBatch.Draw(texture,start,new Rectangle(0,0,1,1),Color.DarkOrange);
+        spriteBatch.Draw(Doubt, new Vector2((300*4)+10,280), new Rectangle(0,0,64,64), Color.White,0f,new Vector2(), 1f, SpriteEffects.None, 0);
         granny.Draw(gameTime, spriteBatch);
         animation.Draw(gameTime, spriteBatch);
         for(int i=0 ;i<hand.Count; i++) 
