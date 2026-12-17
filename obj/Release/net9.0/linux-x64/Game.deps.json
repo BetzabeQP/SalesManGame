@@ -9,86 +9,102 @@
     ".NETCoreApp,Version=v9.0/linux-x64": {
       "Game/1.0.0": {
         "dependencies": {
-          "MonoGame.Framework.DesktopGL": "3.8.6",
-          "runtimepack.Microsoft.NETCore.App.Runtime.linux-x64": "9.0.20"
+          "MonoGame.Framework.DesktopGL": "3.8.6.1",
+          "runtimepack.Microsoft.NETCore.App.Runtime.linux-x64": "9.0.23"
         },
         "runtime": {
           "Game.dll": {}
         }
       },
-      "runtimepack.Microsoft.NETCore.App.Runtime.linux-x64/9.0.20": {
+      "runtimepack.Microsoft.NETCore.App.Runtime.linux-x64/9.0.23": {
         "runtime": {
           "System.Collections.Concurrent.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.2026.41315"
+            "fileVersion": "9.0.2326.52216"
           },
           "System.Collections.Immutable.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.2026.41315"
+            "fileVersion": "9.0.2326.52216"
           },
           "System.Collections.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.2026.41315"
+            "fileVersion": "9.0.2326.52216"
           },
           "System.ComponentModel.TypeConverter.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.2026.41315"
+            "fileVersion": "9.0.2326.52216"
           },
           "System.ComponentModel.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.2026.41315"
+            "fileVersion": "9.0.2326.52216"
           },
           "System.Console.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.2026.41315"
+            "fileVersion": "9.0.2326.52216"
           },
           "System.Diagnostics.DiagnosticSource.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.2026.41315"
+            "fileVersion": "9.0.2326.52216"
           },
           "System.Diagnostics.StackTrace.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.2026.41315"
+            "fileVersion": "9.0.2326.52216"
           },
           "System.IO.Compression.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.2026.41315"
+            "fileVersion": "9.0.2326.52216"
           },
           "System.IO.MemoryMappedFiles.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.2026.41315"
+            "fileVersion": "9.0.2326.52216"
+          },
+          "System.IO.Pipelines.dll": {
+            "assemblyVersion": "9.0.0.0",
+            "fileVersion": "9.0.2326.52216"
           },
           "System.Linq.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.2026.41315"
+            "fileVersion": "9.0.2326.52216"
+          },
+          "System.Memory.dll": {
+            "assemblyVersion": "9.0.0.0",
+            "fileVersion": "9.0.2326.52216"
           },
           "System.ObjectModel.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.2026.41315"
+            "fileVersion": "9.0.2326.52216"
           },
           "System.Private.CoreLib.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.2026.41315"
+            "fileVersion": "9.0.2326.52216"
           },
           "System.Private.Uri.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.2026.41315"
+            "fileVersion": "9.0.2326.52216"
           },
           "System.Reflection.Metadata.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.2026.41315"
+            "fileVersion": "9.0.2326.52216"
           },
           "System.Runtime.Serialization.Primitives.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.2026.41315"
+            "fileVersion": "9.0.2326.52216"
+          },
+          "System.Text.Encodings.Web.dll": {
+            "assemblyVersion": "9.0.0.0",
+            "fileVersion": "9.0.2326.52216"
+          },
+          "System.Text.Json.dll": {
+            "assemblyVersion": "9.0.0.0",
+            "fileVersion": "9.0.2326.52216"
           },
           "System.Text.RegularExpressions.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.2026.41315"
+            "fileVersion": "9.0.2326.52216"
           }
         }
       },
-      "MonoGame.Framework.DesktopGL/3.8.6": {
+      "MonoGame.Framework.DesktopGL/3.8.6.1": {
         "dependencies": {
           "MonoGame.Library.OpenAL": "1.24.3.4",
           "MonoGame.Library.SDL": "2.32.10.2",
@@ -96,8 +112,8 @@
         },
         "runtime": {
           "lib/net8.0/MonoGame.Framework.dll": {
-            "assemblyVersion": "3.8.6.0",
-            "fileVersion": "3.8.6.0"
+            "assemblyVersion": "3.8.6.1",
+            "fileVersion": "3.8.6.1"
           }
         }
       },
@@ -131,17 +147,17 @@
       "serviceable": false,
       "sha512": ""
     },
-    "runtimepack.Microsoft.NETCore.App.Runtime.linux-x64/9.0.20": {
+    "runtimepack.Microsoft.NETCore.App.Runtime.linux-x64/9.0.23": {
       "type": "runtimepack",
       "serviceable": false,
       "sha512": ""
     },
-    "MonoGame.Framework.DesktopGL/3.8.6": {
+    "MonoGame.Framework.DesktopGL/3.8.6.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-pVAwFo+wNCco7881v8VAkPcls/jYVyfzxx/eSBMuT45ZqZcTFqptsZxd8KwBEE5PQc5UxbX5erGh0rwtFGsKVg==",
-      "path": "monogame.framework.desktopgl/3.8.6",
-      "hashPath": "monogame.framework.desktopgl.3.8.6.nupkg.sha512"
+      "sha512": "sha512-jhwekPAUveWBg+qq1hMco0Hc/HKjm65ebEFJAa4BOWVhFEhmQABH0Pmza+/FcVa1PyKo0l0/GLJYPD5Ku+V63A==",
+      "path": "monogame.framework.desktopgl/3.8.6.1",
+      "hashPath": "monogame.framework.desktopgl.3.8.6.1.nupkg.sha512"
     },
     "MonoGame.Library.OpenAL/1.24.3.4": {
       "type": "package",
