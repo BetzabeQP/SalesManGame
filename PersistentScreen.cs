@@ -97,7 +97,7 @@ public class PersistentScreen: GameScreen
         spriteBatch.Begin();
         spriteBatch.Draw(texture,saveBox,new Rectangle(0,0,1,1),Color.Blue);
         spriteBatch.DrawString(font, "Save", new Vector2(0 + origin.X, 40+origin.Y), Color.DarkCyan, 0f, new Vector2(), 3f, SpriteEffects.None, 0f);
-        spriteBatch.DrawString(font, money.ToString(), origin, Color.Black, 0f, new Vector2(), 3f, SpriteEffects.None, 0f);
+        spriteBatch.DrawString(font, levels.ToString(), origin, Color.Black, 0f, new Vector2(), 3f, SpriteEffects.None, 0f);
         spriteBatch.End();
     }
 }

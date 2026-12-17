@@ -4,26 +4,27 @@ public class SoftBall : Card
 {
     public override string GetCardPicture()
     {
-        throw new System.NotImplementedException();
+        return "Softball";
     }
 
     public override string GetDescription()
     {
-        throw new System.NotImplementedException();
+        return "Deal 50 points and lower doubt by 3";
     }
 
     public override string GetTextureName()
     {
-        throw new System.NotImplementedException();
+        return "CardSprite";
     }
 
     public override string GetTitleCard()
     {
-        throw new System.NotImplementedException();
+        return "Softball";
     }
 
     public override void Play(ScreenManager screen, Summary results)
     {
-        throw new System.NotImplementedException();
+        results.netPoints += 50;
+        results.netDoubt -=3;
     }
 }

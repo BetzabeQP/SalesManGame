@@ -12,8 +12,19 @@ namespace SalesManGame;
 
 public class SellingScreen: GameScreen
 {
-    //SpriteBatch spriteBatch;
+    private const float IMPATIENTTIMELIMIT = 5f;
+    private float rotationAngle = 0f;
+    double playerReadyStartTime = 0f;
+    private float failureTimer = 0f;
+    private const float FAILURE_DISPLAY_TIME = 3f;
+    private Vector2 pivotClockArrow;
+    private Vector2 spriteOriginClock;
+    private Vector2 spritePositionClock;
+    Texture2D clock;
+    Texture2D clockArrow;
+    Texture2D failure;
     public int points;
+    float timeSincePlayerReady = 0f;
     public int doubt;
     public int pointTarget;
     private const int ROUNDS = 4;
@@ -26,9 +37,13 @@ public class SellingScreen: GameScreen
     private ContentManager content;
     private GraphicsDevice graphicsDevice;
     private int ncardsSelected = 0;
+    int CurrentDay;
     private InputState inputState;
     private bool keyDown =  false;
     Rectangle start = new Rectangle(50, 50,100,20);
+    Vector2 clockPosition =new Vector2((300*4)-45, 350);
+    string house;
+    Texture2D houseType;
     Texture2D texture;
     Texture2D Doubt;
     private int _cardCurrent = 0;
@@ -36,10 +51,12 @@ public class SellingScreen: GameScreen
     List<Card> graveyard = new List<Card>(); 
     List<Card> deck = new List<Card>(); 
     MainChar mc;
-    Customer granny;
+    Customer customer;
     private Song backgroundSong;
+    private bool PlayerReady = false;
     private LevelSelectScreen levelSelection;
     private GameState state =  GameState.Playing;
+    public bool DidTheyFail = false;
     PersistentScreen persistentScreen;
     int level; 
     private enum GameState
@@ -48,8 +65,9 @@ public class SellingScreen: GameScreen
         Lost,
         Playing
     }
-    public SellingScreen(Game game, GraphicsDevice gD, int level, PersistentScreen ps, LevelSelectScreen levelseletion)
+    public SellingScreen(Game game, GraphicsDevice gD, int level, PersistentScreen ps, LevelSelectScreen levelseletion, int day)
     {
+        CurrentDay = day;
         graphicsDevice = gD;
         content = new ContentManager(game.Services);
         persistentScreen = ps;
@@ -64,34 +82,40 @@ public class SellingScreen: GameScreen
     }
     public override void Activate()
     {
+        PlayerReady = false;
         mc = new();
         animation = new();
         points = 0;
-        doubt = 0;
         pointTarget = 100;
-        granny = new(){PersonalityType = Personality.Skeptic};
+        customer = Customer.TodayCustomer(CurrentDay);
+        house =  customer.HouseType(CurrentDay);//customer.HouseType(CurrentDay);
+        doubt = customer.LoadInDoubt();
         mc.Deck = new List<Card>
         {
-            new SimpleCard(),
+            new Age(),
+            new Banter(),
+            new Benefits(),
+            new BYOB(),
+            new Charm(),
+            new Convencing(),
+            new Dialogue(),
+            new Explaination(),
             new Exposition(),
-            new Dialogue(),
-            new Sponser(),
-            new Charm(),
+            new FreeRange(),
+            new GlutenFree(),
             new GoodOffer(),
+            new HasChara(),
+            new Health(),
+            new Leo(),
+            new Mechanic(),
+            new Natty(),
+            new PureBreeds(),
+            new Purg(),
             new SimpleCard(),
-            new SimpleCard(),
-            new Dialogue(),
+            new SoftBall(),
             new Sponser(),
-            new Charm(),
-            new GoodOffer(),
-            new SimpleCard(),
-            new SimpleCard(),
-            new Dialogue(),
-            new Sponser(),
-            new Charm(),
-            new GoodOffer(),
-            new SimpleCard(),
-            new SimpleCard(),
+            new TeaCup(),
+            new VetChecks()
         };
         deck = new List<Card>(mc.Deck);
         graveyard = new List<Card>();
@@ -106,19 +130,31 @@ public class SellingScreen: GameScreen
         //spriteBatch = new SpriteBatch(GraphicsDevice);
         mc.LoadContent(content);
         animation.LoadContent(content);
-        granny.LoadContent(content);
-
+        customer.LoadContent(content);
         foreach(Card card in mc.Deck) 
         {
             card.LoadContent(content);
         }
+        houseType = content.Load<Texture2D>(house); //this is causing errors
+        clock = content.Load<Texture2D>("Timer");
+        clockArrow = content.Load<Texture2D>("TimeArrow");
         Doubt =  content.Load<Texture2D>("Doubt");
         fontShow = content.Load<SpriteFont>("Roboto-BlackItalic");
         cardSwitching = content.Load<SoundEffect>("HeavySwing");
         backgroundSong = content.Load<Song>("John Bartmann - Gameshow Brazz");
+        failure = content.Load<Texture2D>("Failure");
         MediaPlayer.IsRepeating = true;
         MediaPlayer.Volume = 0.05f;
         MediaPlayer.Play(backgroundSong);
+        if(customer.PersonalityType == Personality.Impatient)
+        {
+            spriteOriginClock.X = clockArrow.Width/2;
+            spriteOriginClock.Y = clockArrow.Height;
+            spritePositionClock.X = clockArrow.Width/2;
+            spritePositionClock.Y = clockArrow.Height / 2;
+            pivotClockArrow.X = clockPosition.X + clock.Width/2;
+            pivotClockArrow.Y = clockPosition.Y + clock.Height/2;
+        }
     }
     public override void Unload()
     {
@@ -127,6 +163,7 @@ public class SellingScreen: GameScreen
     }
     public override void Update(GameTime gameTime, bool otherScreenHasFocus, bool coveredByOtherScreen)
     {
+        //rotationAngle = ((float)gameTime.ElapsedGameTime.TotalSeconds)*20;
         if(inputState is null) return;
         if(_cardCurrent >= hand.Count) _cardCurrent = 0;
         var keyboardState = inputState.CurrentKeyboardStates[0];
@@ -145,8 +182,23 @@ public class SellingScreen: GameScreen
             {
                 sellingEndTime = gameTime.ElapsedGameTime.Seconds;
                 if(points >= pointTarget) state = GameState.Won;
-                else state = GameState.Lost;
+                else 
+                {
+                    state = GameState.Lost;
+                    DidTheyFail = true;
+                }
             } 
+            if(DidTheyFail)
+            {
+                failureTimer += (float)gameTime.ElapsedGameTime.TotalSeconds;
+
+                if(failureTimer >= FAILURE_DISPLAY_TIME)
+                {
+                    persistentScreen.levels = 0;
+                    levelSelection.ScreenState = ScreenState.TransitionOn;
+                    ScreenManager.RemoveScreen(this);
+                }
+            }
             else
             {
                 //if((gameTime.ElapsedGameTime.Seconds-sellingEndTime) > 3f)
@@ -157,13 +209,36 @@ public class SellingScreen: GameScreen
                     ScreenManager.RemoveScreen(this);
                 }
             }
-            return;
         }
         PlayerIndex player;
         bool right = inputState.IsNewKeyPress(Keys.D, null, out player) || inputState.IsNewKeyPress(Keys.Right, null, out player);
         bool left = inputState.IsNewKeyPress(Keys.A, null, out player)|| inputState.IsNewKeyPress(Keys.Left, null, out player);
         bool up = inputState.IsNewKeyPress(Keys.W, null, out player) || inputState.IsNewKeyPress(Keys.Up, null, out player) ;
         bool down = inputState.IsNewKeyPress(Keys.S, null, out player) || inputState.IsNewKeyPress(Keys.Down, null, out player);
+        if(PlayerReady == false) timeSincePlayerReady = (float)gameTime.ElapsedGameTime.TotalSeconds;
+        if (customer.PersonalityType == Personality.Impatient)
+        {
+            if (!PlayerReady && (up || left || right))
+            {
+                PlayerReady = true;
+                playerReadyStartTime = gameTime.TotalGameTime.TotalSeconds;
+            }
+
+            if (PlayerReady)
+            {
+                timeSincePlayerReady = (float)(
+                    gameTime.TotalGameTime.TotalSeconds - playerReadyStartTime
+                );
+
+                float progress = MathHelper.Clamp(
+                    timeSincePlayerReady / IMPATIENTTIMELIMIT,
+                    0f,
+                    1f
+                );
+
+                rotationAngle = progress * MathHelper.TwoPi;
+            }
+        }
         if (up && (hand[_cardCurrent].Status == CardPos.NotSelected) &&(ncardsSelected < MAXCARDSSELECTED)){
             ncardsSelected++;
             hand[_cardCurrent].Status = CardPos.Selected;   
@@ -235,10 +310,25 @@ public class SellingScreen: GameScreen
             animation.RoundEnd(result, this);
             DrawDeck();
             ncardsSelected = 0;
+            PlayerReady =false;
+            rotationAngle = 0f;
+            timeSincePlayerReady = 0f;
         }
-        
+        else if(customer.PersonalityType == Personality.Impatient && timeSincePlayerReady >= IMPATIENTTIMELIMIT)
+        {
+            animation.RoundReset(this);
+            round++;
+            Summary result = new();
+            doubt += result.netDoubt;
+            points += (int)(result.netPoints * result.netPointMultiplyer) - doubt;
+            animation.RoundEnd(result, this);
+            PlayerReady = false;
+            rotationAngle = 0f;
+            timeSincePlayerReady = 0f;
+        }
+        //base.Update(gameTime, otherScreenHasFocus, coveredByOtherScreen);
     }
-    public void DrawDeck()
+    private void DrawDeck()
     { 
         int spaces =  100;
         int posX = 100*5;
@@ -267,14 +357,23 @@ public class SellingScreen: GameScreen
         //if(spriteBatch ==null) return;
         spriteBatch.Begin();
         //spriteBatch.Draw(texture,start,new Rectangle(0,0,1,1),Color.DarkOrange);
-        spriteBatch.Draw(Doubt, new Vector2((300*4)+10,280), new Rectangle(0,0,64,64), Color.White,0f,new Vector2(), 1f, SpriteEffects.None, 0);
-        granny.Draw(gameTime, spriteBatch);
+        if(house == "Apartment")
+        {
+            spriteBatch.Draw(houseType, new Vector2(-600,-5), new Rectangle(0,0,410*2,218), Color.White,0f,new Vector2(), 5f, SpriteEffects.None, 0);
+        }
+        else
+        {
+           spriteBatch.Draw(houseType, new Vector2(-450,-5), new Rectangle(0,0,410,218), Color.White,0f,new Vector2(), 5f, SpriteEffects.None, 0);
+        }
+        spriteBatch.Draw(Doubt, new Vector2((300*4)+10,280), new Rectangle(0,0,64,64), Color.White,0f,new Vector2(), scale:1f, SpriteEffects.None, 0);
+        spriteBatch.DrawString(fontShow, doubt.ToString(), new Vector2((300*4)+25, 300), Color.Black,0f,new Vector2(), scale:2f, SpriteEffects.None, 0);
+        customer.Draw(gameTime, spriteBatch);
         animation.Draw(gameTime, spriteBatch);
         for(int i=0 ;i<hand.Count; i++) 
         {
             hand[i].Draw(gameTime, spriteBatch);
         }
-        switch (state)
+        switch(state)
         {
             case GameState.Lost:
                 spriteBatch.DrawString(fontShow, "Lost", new Vector2(200,100), Color.Beige, 0f, new Vector2(), 2f, SpriteEffects.None, 0f);
@@ -286,7 +385,18 @@ public class SellingScreen: GameScreen
                 spriteBatch.DrawString(fontShow, "Round " + round.ToString(), new Vector2(200,100), Color.Beige, 0f, new Vector2(), 2f, SpriteEffects.None, 0f);
                 break;    
         }
+        if(customer.PersonalityType == Personality.Impatient)
+        {
+            spriteBatch.Draw(clock, clockPosition, new Rectangle(0,0,64,64), Color.White,0f,new Vector2(), 1f, SpriteEffects.None, 1);
+            //add the arrow
+            //Matrix Ra = Matrix.CreateRotationZ(rotationAngle-(float)(Math.PI/2.0f)); 
+            Vector2 pos = pivotClockArrow;
+            spriteBatch.Draw(clockArrow, pos, new Rectangle(0,0, 32, 64), Color.White, rotationAngle,
+            spriteOriginClock, 0.5f, SpriteEffects.None, 0f);
+            //arrow
+        }
         mc.Draw(gameTime, spriteBatch);
+        if(DidTheyFail) spriteBatch.Draw(failure, new Vector2(-980,0), new Rectangle(0,0,654,176), Color.White,0f,new Vector2(), 6f, SpriteEffects.None, 1);
         //spriteBatch.Draw(texture, new Rectangle(0,0,50,50), Color.Red);
         spriteBatch.End();
     }

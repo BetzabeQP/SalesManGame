@@ -17,6 +17,7 @@ public abstract class Card
     public bool Hovered = false;
     public float Scale = 1f;
     private const float CONSCALE = 2f;
+    public Color color = Color.White;
     public List<Perk> Perks = new();
     private Texture2D texture;
     private Texture2D textureCard;

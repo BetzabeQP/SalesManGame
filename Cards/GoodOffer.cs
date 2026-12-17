@@ -9,7 +9,7 @@ public class GoodOffer : Card
 
     public override string GetDescription()
     {
-        return "Deals 5 points";
+        return "Deals 10 points and lower doubt by 4";
     }
 
     public override string GetTextureName()
@@ -24,6 +24,7 @@ public class GoodOffer : Card
 
     public override void Play(ScreenManager screen, Summary results)
     {
-        results.netPoints += 5;
+        results.netPoints += 10;
+        results.netDoubt -= 4;
     }
 }

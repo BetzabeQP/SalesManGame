@@ -23,6 +23,7 @@ public class MainMenuStart: GameScreen
     Texture2D texture;
     Rectangle start;
     Rectangle load;
+    Texture2D Title;
     //Rectangle exit;
     Game game;
     GraphicsDevice graphics;
@@ -47,6 +48,7 @@ public class MainMenuStart: GameScreen
       sun.LoadContent(graphics, content);
       cloud.LoadContent(content);
       city.LoadContent(content);
+      Title = content.Load<Texture2D>("Fraus");
     }
     public override void HandleInput(GameTime gameTime, InputState input)
     {
@@ -74,6 +76,7 @@ public class MainMenuStart: GameScreen
                     debounce = true;
                     this.ScreenState = ScreenState.TransitionOff;
                     LevelSelectScreen lvSelect = new LevelSelectScreen(game, graphics, screenManager, persistentScreen);
+                    lvSelect.Update(gameTime, otherScreenHasFocus, coveredByOtherScreen);
                     persistentScreen.ScreenState = ScreenState.TransitionOn;
                     screenManager.AddScreen(lvSelect);}
                     //text = "clicked";
@@ -133,6 +136,7 @@ public class MainMenuStart: GameScreen
         spriteBatch.Draw(texture, load, new Rectangle(0,0,1,1),Color.Blue);
         sky.Draw(gameTime, spriteBatch);
         sun.Draw(gameTime, spriteBatch);
+        spriteBatch.Draw(Title, position: new Vector2(600,350), new Rectangle(0,0,176, 48), Color.White,0f, new Vector2(), 2f, SpriteEffects.None, 0f);
         city.Draw(gameTime,spriteBatch);
         cloud.Draw(gameTime, spriteBatch);
         spriteBatch.DrawString(screenManager.MenuFont, text, new Vector2(start.X, start.Y), Color.White, 0f, new Vector2(), 2f, SpriteEffects.None, 0f);

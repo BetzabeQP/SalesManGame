@@ -9,7 +9,7 @@ public class Charm : Card
 
     public override string GetDescription()
     {
-        return "Deals 3 points";
+        return "Deals 3 points and lower doubt by 2";
     }
 
     public override string GetTextureName()
@@ -25,5 +25,6 @@ public class Charm : Card
     public override void Play(ScreenManager screen, Summary results)
     {
         results.netPoints += 3;
+        results.netDoubt -=2;
     }
 }
